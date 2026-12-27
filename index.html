@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acepro Excell Centre — Sports Center Management System</title>
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --surface-alt: #f8faf9;
+    --border: #d9e1dc;
+    --border-strong: #bfc9c3;
+    --text: #1c2420;
+    --muted: #5f6d66;
+    --primary: #1b6b4a;
+    --primary-hover: #145339;
+    --primary-soft: #e8f3ee;
+
+    --st-green-bg: #e8f5ee; --st-green-fg: #1b6b4a; --st-green-bd: #b7dccb;
+    --st-blue-bg: #e9f2fb;  --st-blue-fg: #1e5c94;  --st-blue-bd: #bfd8f2;
+    --st-teal-bg: #e6f4f4;  --st-teal-fg: #12696b;  --st-teal-bd: #b5dede;
+    --st-amber-bg: #fcf4e3; --st-amber-fg: #8c5a09; --st-amber-bd: #ebd09b;
+    --st-red-bg: #fdecec;   --st-red-fg: #9f2d2d;   --st-red-bd: #f0bebe;
+    --st-gray-bg: #eef1ef;  --st-gray-fg: #4b5751;  --st-gray-bd: #d3dad6;
+
+    --radius: 8px;
+    --radius-sm: 6px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header / Nav */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 700; font-size: 14px; line-height: 1.15; color: var(--text); }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 6px 0;
+  }
+  .nav-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+  .nav-tab.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--st-green-bd);
+  }
+  .topbar-meta {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .page-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .page-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .card-sub { font-size: 12px; color: var(--muted); }
+
+  /* Grids */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; color: var(--text); }
+  .kpi-note { font-size: 11px; color: var(--muted); }
+
+  .split-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .split-eq {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .split-mgr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: start;
+  }
+  .summary-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* Buttons & Inputs */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-danger {
+    background: var(--st-red-bg);
+    border-color: var(--st-red-bd);
+    color: var(--st-red-fg);
+  }
+  .btn-danger:hover { background: #fadede; }
+  .btn-sm { padding: 4px 8px; font-size: 12px; }
+
+  .input, .select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text);
+  }
+  .input:focus, .select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .form-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Badges / Status Pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .pill-green { background: var(--st-green-bg); color: var(--st-green-fg); border-color: var(--st-green-bd); }
+  .pill-blue  { background: var(--st-blue-bg);  color: var(--st-blue-fg);  border-color: var(--st-blue-bd); }
+  .pill-teal  { background: var(--st-teal-bg);  color: var(--st-teal-fg);  border-color: var(--st-teal-bd); }
+  .pill-amber { background: var(--st-amber-bg); color: var(--st-amber-fg); border-color: var(--st-amber-bd); }
+  .pill-red   { background: var(--st-red-bg);   color: var(--st-red-fg);   border-color: var(--st-red-bd); }
+  .pill-gray  { background: var(--st-gray-bg);  color: var(--st-gray-fg);  border-color: var(--st-gray-bd); }
+
+  /* Court Availability Grid */
+  .grid-wrap { overflow-x: auto; }
+  table.avail-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    min-width: 680px;
+  }
+  .avail-grid th {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  .avail-grid th.court-col {
+    text-align: left;
+    min-width: 120px;
+    padding-left: 6px;
+  }
+  .slot-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--st-green-bg);
+    color: var(--st-green-fg);
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+  }
+  .slot-btn:hover { border-color: var(--primary); }
+  .slot-btn.peak-avail { background: #eef6f1; }
+  .slot-btn.reserved {
+    background: var(--st-blue-bg);
+    border-color: var(--st-blue-bd);
+    color: var(--st-blue-fg);
+  }
+  .slot-btn.checked-in {
+    background: var(--st-teal-bg);
+    border-color: var(--st-teal-bd);
+    color: var(--st-teal-fg);
+  }
+  .slot-btn.completed {
+    background: var(--st-gray-bg);
+    border-color: var(--st-gray-bd);
+    color: var(--st-gray-fg);
+  }
+  .slot-btn.maintenance {
+    background: var(--st-red-bg);
+    border-color: var(--st-red-bd);
+    color: var(--st-red-fg);
+    cursor: not-allowed;
+  }
+  .slot-btn.selected {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .slot-sub { font-size: 10px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+
+  /* Standard Data Tables */
+  .table-wrap { overflow-x: auto; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .data-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-alt);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr.row-overdue { background: #fff7f7; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .text-right { text-align: right; }
+
+  /* Toggle buttons (Pay Now / Deposit) */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .seg button {
+    padding: 8px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+  .seg button.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .seg button span { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+
+  /* Equipment row inside form */
+  .eq-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px 28px;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .fee-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin: 10px 0 12px;
+    font-size: 12px;
+  }
+  .fee-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .fee-total {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 6px; margin-top: 6px;
+    font-size: 15px; font-weight: 700;
+  }
+
+  /* Progress Bars */
+  .progress-track {
+    height: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 4px 0 2px;
+  }
+  .progress-fill { height: 100%; background: var(--primary); }
+  .progress-fill.warn { background: #c28114; }
+  .progress-fill.danger { background: #b43636; }
+
+  /* Alert items */
+  .alert-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    background: var(--surface-alt);
+    font-size: 12px;
+  }
+  .alert-item.red { background: var(--st-red-bg); border-color: var(--st-red-bd); }
+  .alert-item.amber { background: var(--st-amber-bg); border-color: var(--st-amber-bd); }
+
+  /* SQL Tabs */
+  .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sub-tab {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  pre.sql-box {
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-x: auto;
+    margin: 0 0 10px;
+    color: #1f2b25;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 30, 25, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 18px;
+  }
+  .modal.modal-lg { max-width: 680px; }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-title { margin: 0; font-size: 16px; font-weight: 700; }
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* Receipt */
+  .receipt-sheet {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 18px;
+    background: #fff;
+  }
+  .receipt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .receipt-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .receipt-box .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .receipt-box .val { font-weight: 600; margin-top: 2px; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1c2420;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    z-index: 200;
+    max-width: 340px;
+  }
+  #toast.show { display: block; }
+  #toast.error { background: #9f2d2d; }
+
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); align-items: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--border-strong); }
+
+  @media (max-width: 1024px) {
+    .split-main, .split-eq, .split-mgr { grid-template-columns: 1fr; }
+    .summary-3 { grid-template-columns: 1fr; }
+    .topbar-meta { display: none; }
+  }
+  @media (max-width: 560px) {
+    .form-2, .receipt-grid { grid-template-columns: 1fr; }
+    .container { padding: 12px; }
+  }
+
+  /* Print isolation for Receipt only */
+  @media print {
+    body > * { display: none !important; }
+    #receiptModal {
+      display: block !important;
+      position: static !important;
+      background: #fff !important;
+      padding: 0 !important;
+    }
+    #receiptModal .modal {
+      max-width: 100% !important;
+      max-height: none !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .no-print { display: none !important; }
+    .receipt-sheet { border: 1px solid #bbb !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">AE</div>
+      <div>
+        <div class="brand-title">Acepro Excell Centre</div>
+        <div class="brand-sub">Badminton Sport Arena &bull; Front-Desk SCMS</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="booking">Court Booking</button>
+      <button class="nav-tab" data-tab="equipment">Equipment Rental</button>
+      <button class="nav-tab" data-tab="players">Players</button>
+      <button class="nav-tab" data-tab="manager">Manager Dashboard</button>
+      <button class="nav-tab" data-tab="database">Database &amp; SQL</button>
+    </nav>
+
+    <div class="topbar-meta" id="clockMeta">
+      Loading shift&hellip;
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: COURT BOOKING -->
+  <section class="tab-panel active" id="tab-booking">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Counter Booking Dashboard</h1>
+        <p class="page-sub">Manage walk-in bookings, check live 24-hour court availability, and collect payments.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <div class="card" style="padding:8px 14px;">
+          <div class="kpi-label">Today's Collection</div>
+          <div style="font-weight:700; font-size:16px;" id="cbTodayCollection">RM 0.00</div>
+        </div>
+        <div class="card" style="padding:8px 14px;">
+          <div class="kpi-label">Walk-ins Today</div>
+          <div style="font-weight:700; font-size:16px;" id="cbWalkInsToday">0 players</div>
+        </div>
+        <button class="btn btn-primary" id="btnQuickWalkIn">+ Walk-in Player</button>
+      </div>
+    </div>
+
+    <div class="split-main">
+      <!-- Left: Availability Grid -->
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Real-Time Court Availability <span class="pill pill-green" style="margin-left:6px;">Live</span></h2>
+              <div class="card-sub">Click an available slot to prefill the booking form, or a booked slot for quick actions.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="date" class="input" id="gridDate" style="width:150px;" />
+              <select class="select" id="gridShift" style="width:170px;">
+                <option value="peak">Peak Focus (14:00–23:00)</option>
+                <option value="morning">Morning (07:00–15:00)</option>
+                <option value="overnight">Overnight (00:00–07:00)</option>
+                <option value="full">Full 24h (00:00–24:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="legend" style="margin-bottom:10px;">
+            <span><i style="background:var(--st-green-bg); border-color:var(--st-green-bd);"></i>Available</span>
+            <span><i style="background:var(--st-blue-bg); border-color:var(--st-blue-bd);"></i>Reserved</span>
+            <span><i style="background:var(--st-teal-bg); border-color:var(--st-teal-bd);"></i>Checked-In</span>
+            <span><i style="background:var(--st-gray-bg); border-color:var(--st-gray-bd);"></i>Completed</span>
+            <span><i style="background:var(--st-red-bg); border-color:var(--st-red-bd);"></i>Maintenance</span>
+            <span class="pill pill-amber">Peak 18:00–24:00</span>
+            <span class="pill pill-gray">Off-Peak 00:00–18:00</span>
+          </div>
+
+          <div class="grid-wrap">
+            <table class="avail-grid" id="availGridTable"></table>
+          </div>
+          <div style="margin-top:10px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;" id="gridFooter"></div>
+        </div>
+
+        <div class="summary-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Bookings for Selected Date</div>
+            <div class="kpi-val" id="cbDayBookings">0</div>
+            <div class="kpi-note">Active (Reserved / Checked-In / Completed)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Next Check-In</div>
+            <div class="kpi-val" id="cbNextCheckIn" style="font-size:17px;">&mdash;</div>
+            <div class="kpi-note" id="cbNextCheckInNote">No pending reservations</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cancelled / Maintenance</div>
+            <div class="kpi-val" id="cbCancelledCount">0</div>
+            <div class="kpi-note" id="cbMaintNote">All 4 courts operational</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: New Booking Form -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">New Booking Form</h2>
+          <span class="pill pill-gray mono" id="fNextBkId">BK105</span>
+        </div>
+
+        <form id="bookingForm">
+          <div class="field">
+            <label for="fPlayer">Player Name / IC</label>
+            <select class="select" id="fPlayer" required></select>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="fCourt">Court</label>
+              <select class="select" id="fCourt" required></select>
+            </div>
+            <div class="field">
+              <label for="fChannel">Booking Channel</label>
+              <select class="select" id="fChannel" required>
+                <option value="Walk-in">Walk-in</option>
+                <option value="Online">Online</option>
+                <option value="Phone / WhatsApp">Phone / WhatsApp</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fDate">Booking Date</label>
+            <input type="date" class="input" id="fDate" required />
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="fStart">Start Time</label>
+              <select class="select" id="fStart" required></select>
+            </div>
+            <div class="field">
+              <label for="fEnd">End Time</label>
+              <select class="select" id="fEnd" required></select>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="font-size:12px; font-weight:700; color:var(--text);">Equipment Rental <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
+              <button type="button" class="btn btn-sm" id="btnAddEqRow">+ Add Item</button>
+            </div>
+            <div id="eqRowsContainer"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
+            <label style="display:block; font-size:12px; font-weight:700; color:var(--text); margin-bottom:6px;">Payment Option</label>
+            <div class="seg" id="payOptionSeg">
+              <button type="button" data-mode="full" class="active">
+                Pay Now
+                <span id="segFullAmt">Full RM 0.00</span>
+              </button>
+              <button type="button" data-mode="deposit">
+                Deposit / Pay Later
+                <span id="segDepAmt">Min. RM 10.00 now</span>
+              </button>
+            </div>
+
+            <div class="form-2">
+              <div class="field">
+                <label for="fPayMethod">Payment Method</label>
+                <select class="select" id="fPayMethod">
+                  <option value="Cash">Cash</option>
+                  <option value="QR Pay">QR Pay</option>
+                  <option value="Online Transfer">Online Transfer</option>
+                  <option value="Card">Card</option>
+                </select>
+              </div>
+              <div class="field" id="depositFieldWrap" style="display:none;">
+                <label for="fDeposit">Deposit Amount (RM)</label>
+                <input type="number" class="input" id="fDeposit" min="0" step="1" value="20" />
+              </div>
+            </div>
+          </div>
+
+          <div class="fee-box">
+            <div class="fee-line"><span id="feeCourtLbl">Court Charge</span><strong id="feeCourtVal">RM 0.00</strong></div>
+            <div class="fee-line"><span id="feeEqLbl">Equipment (0 items)</span><strong id="feeEqVal">RM 0.00</strong></div>
+            <div class="fee-line"><span>Paying Now</span><strong id="feePaidVal">RM 0.00</strong></div>
+            <div class="fee-line"><span>Balance Due</span><strong id="feeBalVal">RM 0.00</strong></div>
+            <div class="fee-total"><span>Total Fee</span><span id="feeTotalVal">RM 0.00</span></div>
+          </div>
+
+          <div id="formErr" class="alert-item red" style="display:none; margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:10px;">Confirm Booking &amp; Generate Receipt</button>
+          <div style="font-size:11px; color:var(--muted); text-align:center; margin-top:6px;">Receipt &amp; QR Entry Pass auto-generated upon confirmation.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EQUIPMENT RENTAL -->
+  <section class="tab-panel" id="tab-equipment">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Operations &amp; Equipment <span class="pill pill-gray" style="vertical-align:middle; margin-left:6px;">Coordinator View</span></h1>
+        <p class="page-sub">Track active hires, follow up on overdue equipment, and settle outstanding balances.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="btnExportLedgerCsv">Export CSV</button>
+        <button class="btn btn-primary" id="btnOpenAddRental">+ Add Rental to Booking</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Rentals</div>
+        <div class="kpi-val" id="eqKpiActive">0</div>
+        <div class="kpi-note" id="eqKpiActiveNote">0 items currently on hire</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Overdue Equipment</div>
+        <div class="kpi-val" id="eqKpiOverdue" style="color:var(--st-red-fg);">0</div>
+        <div class="kpi-note" id="eqKpiOverdueNote">Past booking date/time unreturned</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Balances</div>
+        <div class="kpi-val" id="eqKpiPending">RM 0.00</div>
+        <div class="kpi-note" id="eqKpiPendingNote">0 bookings with balance due</div>
+      </div>
+    </div>
+
+    <div class="split-eq">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Rental Ledger</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" class="input" id="ledgerSearch" placeholder="Search booking, player, phone..." style="width:210px;" />
+            <select class="select" id="ledgerFilter" style="width:140px;">
+              <option value="all">All Status</option>
+              <option value="on_hire">On Hire</option>
+              <option value="overdue">Overdue</option>
+              <option value="unpaid">Unpaid Balance</option>
+              <option value="returned">Returned</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking</th>
+                <th>Player &amp; Phone</th>
+                <th>Rented Items</th>
+                <th>Return Status</th>
+                <th class="text-right">Balance Due</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">Needs Attention</h2></div>
+          <div id="needsAttentionList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Stock at a Glance</h2>
+            <button class="btn btn-sm" id="btnAddEquipMaster">+ Add Item</button>
+          </div>
+          <div id="stockList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PLAYERS -->
+  <section class="tab-panel" id="tab-players">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Players Directory</h1>
+        <p class="page-sub">Unified customer profiles for walk-ins, university students, and club members.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" class="input" id="playerSearch" placeholder="Search name, IC/matric, phone..." style="width:240px;" />
+        <button class="btn btn-primary" id="btnNewPlayer">+ Register Player</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Player ID</th>
+              <th>Full Name</th>
+              <th>IC / Matric No</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Membership</th>
+              <th class="text-right">Bookings</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="playersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MANAGER DASHBOARD -->
+  <section class="tab-panel" id="tab-manager">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" id="mgrGreeting">Good evening, Arena Manager</h1>
+        <p class="page-sub">Daily revenue overview, court utilization tracking, and tariff/maintenance controls.</p>
+      </div>
+      <button class="btn btn-primary" id="btnMgrNewBooking">+ New Booking</button>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Today's Revenue</div>
+        <div class="kpi-val" id="mgrRevToday">RM 0.00</div>
+        <div class="kpi-note" id="mgrRevTodayNote">0 payment transactions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Bookings Today</div>
+        <div class="kpi-val" id="mgrBookingsToday">0 slots</div>
+        <div class="kpi-note" id="mgrBookingsSplit">0 walk-in &bull; 0 online</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Utilization Rate</div>
+        <div class="kpi-val" id="mgrUtilRate">0%</div>
+        <div class="kpi-note" id="mgrCourtsLive">4 of 4 courts live</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Equipment Rental Total</div>
+        <div class="kpi-val" id="mgrEqRev">RM 0.00</div>
+        <div class="kpi-note">7-day cumulative gear revenue</div>
+      </div>
+    </div>
+
+    <div class="split-mgr">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Revenue Summary (Last 7 Days)</h2>
+            <div class="card-sub">Court rental fees vs. equipment rental income</div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#1b6b4a; border-color:#1b6b4a;"></i>Court Fees</span>
+            <span><i style="background:#7fb89e; border-color:#7fb89e;"></i>Equipment Fees</span>
+          </div>
+        </div>
+        <div id="revenueChartWrap" style="width:100%; overflow-x:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Court Utilization (Today)</h2>
+          <span class="pill pill-gray">Out of 16 operating hrs</span>
+        </div>
+        <div id="mgrUtilBars"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Court Tariff &amp; Maintenance Settings</h2>
+          <div class="card-sub">Rates in RM / hour. Changes apply to new bookings immediately. Toggling Maintenance blocks new bookings on that court.</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnSaveTariffs">Save Rate Changes</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Court ID</th>
+              <th>Court Name</th>
+              <th>Surface</th>
+              <th>Peak / Hr (RM)</th>
+              <th>Off-Peak / Hr (RM)</th>
+              <th>Status</th>
+              <th>Toggle</th>
+            </tr>
+          </thead>
+          <tbody id="tariffBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">All Bookings Log</h2>
+        <span class="card-sub">Check in reserved players, view receipts, or delete cancelled entries.</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date &amp; Time</th>
+              <th>Court</th>
+              <th>Player</th>
+              <th>Channel</th>
+              <th>Status</th>
+              <th class="text-right">Total</th>
+              <th class="text-right">Balance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="allBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DATABASE & SQL -->
+  <section class="tab-panel" id="tab-database">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Database Inspector &amp; SQL Runner</h1>
+        <p class="page-sub">3NF relational schema persisted locally in browser <span class="mono">localStorage</span> under key <span class="mono">acepro_scms_db_v1</span>.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="pill pill-gray mono" id="dbSizeBadge">0.0 KB used</span>
+        <button class="btn btn-sm" id="btnExportJson">Export JSON</button>
+        <label class="btn btn-sm" style="margin:0;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button class="btn btn-sm" id="btnExportSql">Export .SQL Dump</button>
+        <button class="btn btn-danger btn-sm" id="btnResetDb">Reset Demo DB</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-head">
+        <h2 class="card-title">Normalized 3NF Tables</h2>
+        <div class="card-sub" id="tableMeta"></div>
+      </div>
+      <div class="sub-tabs" id="dbTableTabs"></div>
+      <div class="table-wrap" id="dbTableViewer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Pre-Built SQL Query Runner (Section 5.3.2)</h2>
+        <span class="card-sub">Executes live against the current in-browser 3NF tables.</span>
+      </div>
+      <div class="sub-tabs" id="sqlQueryTabs">
+        <button class="sub-tab active" data-q="q1">1. Available Courts</button>
+        <button class="sub-tab" data-q="q2">2. Unreturned Equipment &amp; Pending Balances</button>
+        <button class="sub-tab" data-q="q3">3. Revenue by Payment Mode</button>
+      </div>
+      <pre class="sql-box" id="sqlCodeBox"></pre>
+      <div class="table-wrap" id="sqlResultBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: RECEIPT -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal modal-lg">
+    <div class="modal-head no-print">
+      <h3 class="modal-title">Digital Receipt &amp; Balance Statement</h3>
+      <button class="btn btn-sm" onclick="closeModal('receiptModal')">Close</button>
+    </div>
+    <div id="receiptContent"></div>
+    <div class="modal-foot no-print">
+      <button class="btn" onclick="window.print()">Download PDF</button>
+      <button class="btn btn-primary" onclick="window.print()">Print Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SLOT QUICK ACTION -->
+<div class="modal-backdrop" id="slotModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title">Booking Quick Actions</h3>
+      <button class="btn btn-sm" onclick="closeModal('slotModal')">Close</button>
+    </div>
+    <div id="slotModalBody"></div>
+    <div class="modal-foot" id="slotModalFoot"></div>
+  </div>
+</div>
+
+<!-- MODAL: PLAYER REGISTER/EDIT -->
+<div class="modal-backdrop" id="playerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="playerModalTitle">Register Player</h3>
+      <button class="btn btn-sm" onclick="closeModal('playerModal')">Close</button>
+    </div>
+    <form id="playerForm">
+      <input type="hidden" id="pEditId" />
+      <div class="field">
+        <label for="pName">Full Name</label>
+        <input type="text" class="input" id="pName" required placeholder="e.g., Ahmad Izuddin Bin Ali" />
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label for="pIc">IC / Matric No (Unique)</label>
+          <input type="text" class="input" id="pIc" required placeholder="e.g., S78910" />
+        </div>
+        <div class="field">
+          <label for="pPhone">Phone No</label>
+          <input type="text" class="input" id="pPhone" required placeholder="e.g., 013-9876543" />
+        </div>
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label for="pEmail">Email</label>
+          <input type="email" class="input" id="pEmail" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label for="pType">Membership Type</label>
+          <select class="select" id="pType">
+            <option value="University Student">University Student</option>
+            <option value="Club Member">Club Member</option>
+            <option value="Public / Walk-in">Public / Walk-in</option>
+          </select>
+        </div>
+      </div>
+      <div id="playerErr" class="alert-item red" style="display:none;"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('playerModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Player</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: SETTLE PAYMENT -->
+<div class="modal-backdrop" id="settleModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title">Settle Remaining Balance</h3>
+      <button class="btn btn-sm" onclick="closeModal('settleModal')">Close</button>
+    </div>
+    <form id="settleForm">
+      <input type="hidden" id="settleBkId" />
+      <div id="settleSummary" class="alert-item" style="margin-bottom:12px;"></div>
+      <div class="form-2">
+        <div class="field">
+          <label for="settleAmount">Payment Amount (RM)</label>
+          <input type="number" class="input" id="settleAmount" step="0.01" min="0.01" required />
+        </div>
+        <div class="field">
+          <label for="settleMode">Payment Method</label>
+          <select class="select" id="settleMode">
+            <option value="Cash">Cash</option>
+            <option value="QR Pay">QR Pay</option>
+            <option value="Online Transfer">Online Transfer</option>
+            <option value="Card">Card</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('settleModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Record Payment &amp; Settle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD RENTAL TO BOOKING -->
+<div class="modal-backdrop" id="addRentalModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title">Add Equipment Rental to Booking</h3>
+      <button class="btn btn-sm" onclick="closeModal('addRentalModal')">Close</button>
+    </div>
+    <form id="addRentalForm">
+      <div class="field">
+        <label for="arBooking">Select Active Booking</label>
+        <select class="select" id="arBooking" required></select>
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label for="arEquip">Equipment Item</label>
+          <select class="select" id="arEquip" required></select>
+        </div>
+        <div class="field">
+          <label for="arQty">Quantity</label>
+          <input type="number" class="input" id="arQty" min="1" value="1" required />
+        </div>
+      </div>
+      <div id="arErr" class="alert-item red" style="display:none;"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('addRentalModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Issue Equipment</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD MASTER EQUIPMENT -->
+<div class="modal-backdrop" id="addEquipModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title">Add New Equipment Item</h3>
+      <button class="btn btn-sm" onclick="closeModal('addEquipModal')">Close</button>
+    </div>
+    <form id="addEquipForm">
+      <div class="field">
+        <label for="aeName">Equipment Name</label>
+        <input type="text" class="input" id="aeName" required placeholder="e.g., Li-Ning Racket" />
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label for="aeRate">Rental Rate (RM)</label>
+          <input type="number" class="input" id="aeRate" step="0.01" min="0.50" value="5.00" required />
+        </div>
+        <div class="field">
+          <label for="aeQty">Initial Stock Qty</label>
+          <input type="number" class="input" id="aeQty" min="0" value="10" required />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('addEquipModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const DB_KEY = 'acepro_scms_db_v1';
+
+  /* ---------- Date Helpers ---------- */
+  function fmtDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function addDays(base, delta) {
+    const d = new Date(base.getTime());
+    d.setDate(d.getDate() + delta);
+    return d;
+  }
+  function todayStr() { return fmtDate(new Date()); }
+  function money(n) { return 'RM ' + Number(n || 0).toFixed(2); }
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+  function timeToHour(t) { return parseInt(String(t).split(':')[0], 10); }
+  function hourToTime(h) { return String(h).padStart(2, '0') + ':00'; }
+  function isPeakHour(h) { return h >= 18 && h < 24; }
+  function nowDateTime() {
+    const d = new Date();
+    return `${fmtDate(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+
+  /* ---------- Seed Database (3NF) ---------- */
+  function buildSeedDB() {
+    const now = new Date();
+    const d0 = fmtDate(now);
+    const d1 = fmtDate(addDays(now, -1));
+    const d2 = fmtDate(addDays(now, -2));
+    const d3 = fmtDate(addDays(now, -3));
+    const d4 = fmtDate(addDays(now, -4));
+    const d5 = fmtDate(addDays(now, -5));
+    const d6 = fmtDate(addDays(now, -6));
+
+    return {
+      player: [
+        { player_id:'P001', full_name:'Ahmad Izuddin Bin Ali', ic_matric_no:'S78910', phone_no:'013-9876543', email:'ahmad.ali@gmail.com', membership_type:'University Student' },
+        { player_id:'P002', full_name:'Ali Bin Ahmad', ic_matric_no:'S65432', phone_no:'019-2345678', email:'ali.ahmad@gmail.com', membership_type:'University Student' },
+        { player_id:'P003', full_name:'Abu Bin Amin', ic_matric_no:'S65433', phone_no:'017-5551234', email:'abu.amin@umt.edu.my', membership_type:'Club Member' },
+        { player_id:'P004', full_name:'Nurul Aisyah Binti Hassan', ic_matric_no:'010512-11-0428', phone_no:'011-8899001', email:'aisyah.h@gmail.com', membership_type:'Public / Walk-in' }
+      ],
+      court: [
+        { court_id:'C01', court_name:'Court 1 (VIP)', surface_type:'Synthetic Rubber', peak_rate:25.00, off_peak_rate:15.00, court_status:'Available' },
+        { court_id:'C02', court_name:'Court 2 (VIP)', surface_type:'Synthetic Rubber', peak_rate:25.00, off_peak_rate:15.00, court_status:'Available' },
+        { court_id:'C03', court_name:'Court 3', surface_type:'Synthetic Rubber', peak_rate:25.00, off_peak_rate:15.00, court_status:'Available' },
+        { court_id:'C04', court_name:'Court 4', surface_type:'Synthetic Rubber', peak_rate:25.00, off_peak_rate:15.00, court_status:'Available' }
+      ],
+      equipment: [
+        { equip_id:'EQ01', equip_name:'Yonex Badminton Racket', rental_rate:5.00, available_qty:15 },
+        { equip_id:'EQ02', equip_name:'Yonex Court Shoes', rental_rate:5.00, available_qty:13 },
+        { equip_id:'EQ03', equip_name:'Shuttlecock Tube (12 pcs)', rental_rate:10.00, available_qty:14 },
+        { equip_id:'EQ04', equip_name:'Overgrip Tape', rental_rate:3.00, available_qty:3 }
+      ],
+      booking: [
+        { booking_id:'BK095', player_id:'P002', court_id:'C01', booking_date:d6, start_time:'19:00', end_time:'21:00', total_hours:2, booking_channel:'Online', booking_status:'Completed', total_fee:60.00, deposit_paid:60.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK096', player_id:'P003', court_id:'C02', booking_date:d5, start_time:'15:00', end_time:'17:00', total_hours:2, booking_channel:'Walk-in', booking_status:'Completed', total_fee:35.00, deposit_paid:35.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK097', player_id:'P004', court_id:'C03', booking_date:d4, start_time:'20:00', end_time:'22:00', total_hours:2, booking_channel:'Online', booking_status:'Completed', total_fee:60.00, deposit_paid:60.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK098', player_id:'P001', court_id:'C01', booking_date:d3, start_time:'18:00', end_time:'20:00', total_hours:2, booking_channel:'Walk-in', booking_status:'Completed', total_fee:55.00, deposit_paid:55.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK099', player_id:'P002', court_id:'C02', booking_date:d2, start_time:'20:00', end_time:'22:00', total_hours:2, booking_channel:'Phone / WhatsApp', booking_status:'Completed', total_fee:60.00, deposit_paid:60.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK100', player_id:'P003', court_id:'C04', booking_date:d1, start_time:'20:00', end_time:'21:00', total_hours:1, booking_channel:'Phone / WhatsApp', booking_status:'Checked-In', total_fee:35.00, deposit_paid:15.00, balance_due:20.00, is_fully_paid:0 },
+        { booking_id:'BK101', player_id:'P001', court_id:'C01', booking_date:d0, start_time:'20:00', end_time:'22:00', total_hours:2, booking_channel:'Walk-in', booking_status:'Reserved', total_fee:60.00, deposit_paid:20.00, balance_due:40.00, is_fully_paid:0 },
+        { booking_id:'BK102', player_id:'P001', court_id:'C02', booking_date:d0, start_time:'15:00', end_time:'17:00', total_hours:2, booking_channel:'Walk-in', booking_status:'Checked-In', total_fee:40.00, deposit_paid:10.00, balance_due:30.00, is_fully_paid:0 },
+        { booking_id:'BK103', player_id:'P002', court_id:'C03', booking_date:d0, start_time:'20:00', end_time:'22:00', total_hours:2, booking_channel:'Online', booking_status:'Reserved', total_fee:60.00, deposit_paid:60.00, balance_due:0.00, is_fully_paid:1 },
+        { booking_id:'BK104', player_id:'P004', court_id:'C04', booking_date:d0, start_time:'14:00', end_time:'16:00', total_hours:2, booking_channel:'Online', booking_status:'Completed', total_fee:30.00, deposit_paid:30.00, balance_due:0.00, is_fully_paid:1 }
+      ],
+      booking_equipment: [
+        { booking_equip_id:'BE001', booking_id:'BK095', equip_id:'EQ03', qty_rented:1, is_returned:1 },
+        { booking_equip_id:'BE002', booking_id:'BK096', equip_id:'EQ01', qty_rented:1, is_returned:1 },
+        { booking_equip_id:'BE003', booking_id:'BK097', equip_id:'EQ01', qty_rented:2, is_returned:1 },
+        { booking_equip_id:'BE004', booking_id:'BK098', equip_id:'EQ02', qty_rented:1, is_returned:1 },
+        { booking_equip_id:'BE005', booking_id:'BK099', equip_id:'EQ03', qty_rented:1, is_returned:1 },
+        { booking_equip_id:'BE006', booking_id:'BK100', equip_id:'EQ01', qty_rented:2, is_returned:0 },
+        { booking_equip_id:'BE007', booking_id:'BK101', equip_id:'EQ01', qty_rented:2, is_returned:0 },
+        { booking_equip_id:'BE008', booking_id:'BK102', equip_id:'EQ02', qty_rented:2, is_returned:0 },
+        { booking_equip_id:'BE009', booking_id:'BK103', equip_id:'EQ03', qty_rented:1, is_returned:0 }
+      ],
+      payment: [
+        { payment_id:'PAY495', booking_id:'BK095', payment_mode:'Online Transfer', payment_amount:60.00, payment_datetime:`${d6} 18:30` },
+        { payment_id:'PAY496', booking_id:'BK096', payment_mode:'Cash', payment_amount:35.00, payment_datetime:`${d5} 14:55` },
+        { payment_id:'PAY497', booking_id:'BK097', payment_mode:'QR Pay', payment_amount:60.00, payment_datetime:`${d4} 19:20` },
+        { payment_id:'PAY498', booking_id:'BK098', payment_mode:'Cash', payment_amount:55.00, payment_datetime:`${d3} 17:50` },
+        { payment_id:'PAY499', booking_id:'BK099', payment_mode:'Card', payment_amount:60.00, payment_datetime:`${d2} 19:40` },
+        { payment_id:'PAY500', booking_id:'BK100', payment_mode:'Online Transfer', payment_amount:15.00, payment_datetime:`${d1} 19:30` },
+        { payment_id:'PAY501', booking_id:'BK101', payment_mode:'QR Pay', payment_amount:20.00, payment_datetime:`${d0} 19:45` },
+        { payment_id:'PAY502', booking_id:'BK102', payment_mode:'QR Pay', payment_amount:10.00, payment_datetime:`${d0} 14:40` },
+        { payment_id:'PAY503', booking_id:'BK103', payment_mode:'Cash', payment_amount:60.00, payment_datetime:`${d0} 19:10` },
+        { payment_id:'PAY504', booking_id:'BK104', payment_mode:'Card', payment_amount:30.00, payment_datetime:`${d0} 13:55` }
+      ]
+    };
+  }
+
+  let db;
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.player) && Array.isArray(parsed.booking)) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    const seed = buildSeedDB();
+    localStorage.setItem(DB_KEY, JSON.stringify(seed));
+    return seed;
+  }
+  function saveDB() {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+
+  function nextId(arr, key, prefix, padLen) {
+    let max = 0;
+    for (const r of arr) {
+      const m = String(r[key]).match(/\d+/);
+      if (m) max = Math.max(max, parseInt(m[0], 10));
+    }
+    return prefix + String(max + 1).padStart(padLen, '0');
+  }
+
+  /* ---------- Toast & Modals ---------- */
+  let toastTimer;
+  function toast(msg, isErr = false) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = isErr ? 'show error' : 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = ''; }, 3200);
+  }
+  window.openModal = id => document.getElementById(id).classList.add('open');
+  window.closeModal = id => document.getElementById(id).classList.remove('open');
+
+  /* ---------- Calculations ---------- */
+  function calcCourtFee(court, startTime, endTime) {
+    const s = timeToHour(startTime);
+    const e = timeToHour(endTime);
+    let total = 0, peakH = 0, offH = 0;
+    for (let h = s; h < e; h++) {
+      if (isPeakHour(h)) { total += Number(court.peak_rate); peakH++; }
+      else { total += Number(court.off_peak_rate); offH++; }
+    }
+    return { total, peakH, offH, hours: e - s };
+  }
+
+  function isBookingOverdue(b) {
+    if (b.booking_status === 'Cancelled') return false;
+    const today = todayStr();
+    if (b.booking_date < today) return true;
+    if (b.booking_date === today) {
+      const nowH = new Date().getHours();
+      return nowH >= timeToHour(b.end_time);
+    }
+    return false;
+  }
+
+  function statusPill(status) {
+    const map = {
+      'Available': 'pill-green',
+      'Reserved': 'pill-blue',
+      'Checked-In': 'pill-teal',
+      'Completed': 'pill-gray',
+      'Cancelled': 'pill-red',
+      'Maintenance': 'pill-red'
+    };
+    return `<span class="pill ${map[status] || 'pill-gray'}">${esc(status)}</span>`;
+  }
+
+  function findPlayer(id) { return db.player.find(p => p.player_id === id); }
+  function findCourt(id) { return db.court.find(c => c.court_id === id); }
+  function findEquip(id) { return db.equipment.find(e => e.equip_id === id); }
+
+  /* ---------- State ---------- */
+  let payMode = 'full';
+  let activeDbTable = 'booking';
+  let activeSqlQuery = 'q1';
+  let selectedSlot = null;
+
+  /* ---------- Navigation ---------- */
+  function switchTab(name) {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    renderAll();
+  }
+  document.getElementById('navTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.nav-tab');
+    if (btn) switchTab(btn.dataset.tab);
+  });
+
+  /* ---------- Clock ---------- */
+  function updateClock() {
+    const d = new Date();
+    const h = d.getHours();
+    const shift = h < 8 ? 'Overnight Shift' : h < 16 ? 'Morning Shift' : 'Evening Shift';
+    document.getElementById('clockMeta').innerHTML =
+      `${fmtDate(d)} &bull; ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}<br>${shift} &bull; Counter 01`;
+    const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('mgrGreeting').textContent = `${greet}, Arena Manager`;
+  }
+
+  /* ---------- Tab 1: Court Booking ---------- */
+  function initTimeOptions() {
+    const sSel = document.getElementById('fStart');
+    const eSel = document.getElementById('fEnd');
+    sSel.innerHTML = ''; eSel.innerHTML = '';
+    for (let h = 0; h < 24; h++) {
+      sSel.innerHTML += `<option value="${hourToTime(h)}">${hourToTime(h)}${isPeakHour(h) ? ' (Peak)' : ''}</option>`;
+    }
+    for (let h = 1; h <= 24; h++) {
+      eSel.innerHTML += `<option value="${hourToTime(h)}">${hourToTime(h)}</option>`;
+    }
+    sSel.value = '18:00';
+    eSel.value = '20:00';
+  }
+
+  function renderBookingFormSelects() {
+    const pSel = document.getElementById('fPlayer');
+    const curP = pSel.value;
+    pSel.innerHTML = db.player.map(p =>
+      `<option value="${p.player_id}">${esc(p.full_name)} (${esc(p.ic_matric_no)})</option>`
+    ).join('');
+    if (curP && findPlayer(curP)) pSel.value = curP;
+
+    const cSel = document.getElementById('fCourt');
+    const curC = cSel.value;
+    cSel.innerHTML = db.court.map(c =>
+      `<option value="${c.court_id}">${esc(c.court_name)}${c.court_status === 'Maintenance' ? ' [MAINTENANCE]' : ''}</option>`
+    ).join('');
+    if (curC && findCourt(curC)) cSel.value = curC;
+
+    document.getElementById('fNextBkId').textContent = nextId(db.booking, 'booking_id', 'BK', 3);
+    updateFeePreview();
+  }
+
+  function addEqRow(equipId = '', qty = 1) {
+    const wrap = document.getElementById('eqRowsContainer');
+    const div = document.createElement('div');
+    div.className = 'eq-row';
+    const opts = db.equipment.map(e =>
+      `<option value="${e.equip_id}" ${e.equip_id === equipId ? 'selected' : ''}>${esc(e.equip_name)} (${money(e.rental_rate)} | ${e.available_qty} left)</option>`
+    ).join('');
+    div.innerHTML = `
+      <select class="select eq-sel">${opts}</select>
+      <input type="number" class="input eq-qty" min="1" value="${qty}" />
+      <button type="button" class="btn btn-sm btn-danger" style="padding:5px;" title="Remove">&times;</button>
+    `;
+    div.querySelector('button').onclick = () => { div.remove(); updateFeePreview(); };
+    div.querySelector('.eq-sel').onchange = updateFeePreview;
+    div.querySelector('.eq-qty').oninput = updateFeePreview;
+    wrap.appendChild(div);
+    updateFeePreview();
+  }
+
+  function getSelectedEquipmentRows() {
+    const rows = [];
+    document.querySelectorAll('#eqRowsContainer .eq-row').forEach(el => {
+      const equip_id = el.querySelector('.eq-sel').value;
+      const qty = parseInt(el.querySelector('.eq-qty').value, 10) || 0;
+      if (equip_id && qty > 0) rows.push({ equip_id, qty });
+    });
+    return rows;
+  }
+
+  function updateFeePreview() {
+    const court = findCourt(document.getElementById('fCourt').value);
+    const s = document.getElementById('fStart').value;
+    const e = document.getElementById('fEnd').value;
+    let courtFee = 0, hrs = 0;
+    if (court && timeToHour(e) > timeToHour(s)) {
+      const res = calcCourtFee(court, s, e);
+      courtFee = res.total; hrs = res.hours;
+    }
+    const eqRows = getSelectedEquipmentRows();
+    let eqFee = 0, eqCount = 0;
+    for (const r of eqRows) {
+      const eq = findEquip(r.equip_id);
+      if (eq) { eqFee += eq.rental_rate * r.qty; eqCount += r.qty; }
+    }
+    const total = courtFee + eqFee;
+    const depInput = document.getElementById('fDeposit');
+    const paidNow = payMode === 'full' ? total : Math.min(total, Math.max(0, Number(depInput.value) || 0));
+    const bal = Math.max(0, total - paidNow);
+
+    document.getElementById('feeCourtLbl').textContent = court ? `${court.court_name} × ${hrs}h` : 'Court Charge';
+    document.getElementById('feeCourtVal').textContent = money(courtFee);
+    document.getElementById('feeEqLbl').textContent = `Equipment (${eqCount} item${eqCount===1?'':'s'})`;
+    document.getElementById('feeEqVal').textContent = money(eqFee);
+    document.getElementById('feePaidVal').textContent = money(paidNow);
+    document.getElementById('feeBalVal').textContent = money(bal);
+    document.getElementById('feeTotalVal').textContent = money(total);
+    document.getElementById('segFullAmt').textContent = `Full ${money(total)}`;
+  }
+
+  function getShiftHours(shift) {
+    if (shift === 'morning') return [7,8,9,10,11,12,13,14];
+    if (shift === 'overnight') return [0,1,2,3,4,5,6];
+    if (shift === 'full') return Array.from({length:24}, (_,i) => i);
+    return [14,15,16,17,18,19,20,21,22];
+  }
+
+  function renderAvailGrid() {
+    const date = document.getElementById('gridDate').value;
+    const shift = document.getElementById('gridShift').value;
+    const hours = getShiftHours(shift);
+    const dayBookings = db.booking.filter(b => b.booking_date === date && b.booking_status !== 'Cancelled');
+
+    let thead = `<thead><tr><th class="court-col">Court / Time</th>`;
+    for (const h of hours) {
+      const pk = isPeakHour(h);
+      thead += `<th>${hourToTime(h)}<br><span class="pill ${pk?'pill-amber':'pill-gray'}" style="font-size:9px; padding:1px 5px; margin-top:2px;">${pk?'PEAK':'OFF-PK'}</span></th>`;
+    }
+    thead += `</tr></thead>`;
+
+    let totalSlots = 0, availSlots = 0;
+    let tbody = `<tbody>`;
+    for (const c of db.court) {
+      tbody += `<tr><th class="court-col"><div style="font-size:12px; color:var(--text);">${esc(c.court_name)}</div><div style="font-size:10px; font-weight:400;">${esc(c.court_id)} &bull; ${c.court_status==='Maintenance'?'<span style="color:var(--st-red-fg);">Maint.</span>':money(c.off_peak_rate)+'/'+money(c.peak_rate)}</div></th>`;
+      for (const h of hours) {
+        totalSlots++;
+        const match = dayBookings.find(b => b.court_id === c.court_id && timeToHour(b.start_time) <= h && timeToHour(b.end_time) > h);
+        if (c.court_status === 'Maintenance' && !match) {
+          tbody += `<td><button type="button" class="slot-btn maintenance" disabled><strong>Maint.</strong><span class="slot-sub">Blocked</span></button></td>`;
+        } else if (match) {
+          const p = findPlayer(match.player_id);
+          const cls = match.booking_status === 'Checked-In' ? 'checked-in' : match.booking_status === 'Completed' ? 'completed' : 'reserved';
+          tbody += `<td><button type="button" class="slot-btn ${cls}" onclick="openSlotAction('${match.booking_id}')"><strong>${esc(match.booking_status)}</strong><span class="slot-sub">${esc(p ? p.full_name.split(' ')[0] : match.player_id)}</span></button></td>`;
+        } else {
+          availSlots++;
+          const isSel = selectedSlot && selectedSlot.court_id === c.court_id && selectedSlot.date === date && selectedSlot.hour === h;
+          tbody += `<td><button type="button" class="slot-btn ${isPeakHour(h)?'peak-avail':''} ${isSel?'selected':''}" onclick="prefillSlot('${c.court_id}','${date}',${h})"><strong>Available</strong><span class="slot-sub">${money(isPeakHour(h)?c.peak_rate:c.off_peak_rate)}/hr</span></button></td>`;
+        }
+      }
+      tbody += `</tr>`;
+    }
+    tbody += `</tbody>`;
+    document.getElementById('availGridTable').innerHTML = thead + tbody;
+    document.getElementById('gridFooter').innerHTML =
+      `<span><strong>${availSlots} / ${totalSlots}</strong> slots available in current view</span><span>Peak Hours: 18:00–24:00 &bull; Off-Peak: 00:00–18:00</span>`;
+
+    // KPIs & Summary Cards
+    const tStr = todayStr();
+    const todayPay = db.payment.filter(p => p.payment_datetime.startsWith(tStr)).reduce((s,p) => s + Number(p.payment_amount), 0);
+    const walkIns = db.booking.filter(b => b.booking_date === tStr && b.booking_channel === 'Walk-in' && b.booking_status !== 'Cancelled').length;
+    document.getElementById('cbTodayCollection').textContent = money(todayPay);
+    document.getElementById('cbWalkInsToday').textContent = `${walkIns} booking${walkIns===1?'':'s'}`;
+
+    document.getElementById('cbDayBookings').textContent = dayBookings.length;
+    const nextRes = dayBookings.filter(b => b.booking_status === 'Reserved').sort((a,b) => a.start_time.localeCompare(b.start_time))[0];
+    if (nextRes) {
+      document.getElementById('cbNextCheckIn').textContent = `${nextRes.court_id} • ${nextRes.start_time}`;
+      const p = findPlayer(nextRes.player_id);
+      document.getElementById('cbNextCheckInNote').textContent = p ? p.full_name : nextRes.booking_id;
+    } else {
+      document.getElementById('cbNextCheckIn').textContent = '—';
+      document.getElementById('cbNextCheckInNote').textContent = 'No pending reservations';
+    }
+    const cancelled = db.booking.filter(b => b.booking_date === date && b.booking_status === 'Cancelled').length;
+    const maintCount = db.court.filter(c => c.court_status === 'Maintenance').length;
+    document.getElementById('cbCancelledCount').textContent = cancelled;
+    document.getElementById('cbMaintNote').textContent = maintCount > 0 ? `${maintCount} court(s) in maintenance` : 'All 4 courts operational';
+  }
+
+  window.prefillSlot = (courtId, date, hour) => {
+    selectedSlot = { court_id: courtId, date, hour };
+    document.getElementById('fCourt').value = courtId;
+    document.getElementById('fDate').value = date;
+    document.getElementById('fStart').value = hourToTime(hour);
+    document.getElementById('fEnd').value = hourToTime(Math.min(24, hour + 2));
+    document.getElementById('formErr').style.display = 'none';
+    updateFeePreview();
+    renderAvailGrid();
+  };
+
+  window.openSlotAction = bookingId => {
+    const b = db.booking.find(x => x.booking_id === bookingId);
+    if (!b) return;
+    const p = findPlayer(b.player_id);
+    const c = findCourt(b.court_id);
+    document.getElementById('slotModalBody').innerHTML = `
+      <div style="margin-bottom:10px;">
+        <span class="mono" style="font-weight:700;">${esc(b.booking_id)}</span> &nbsp; ${statusPill(b.booking_status)}
+      </div>
+      <div style="font-size:13px; line-height:1.7;">
+        <div><strong>Player:</strong> ${esc(p ? p.full_name : b.player_id)} (${esc(p ? p.phone_no : '-')})</div>
+        <div><strong>Court &amp; Time:</strong> ${esc(c ? c.court_name : b.court_id)} &bull; ${b.booking_date} (${b.start_time}–${b.end_time})</div>
+        <div><strong>Total Fee:</strong> ${money(b.total_fee)} &bull; <strong>Paid:</strong> ${money(b.deposit_paid)} &bull; <strong>Balance:</strong> <span style="color:${b.balance_due>0?'var(--st-red-fg)':'var(--st-green-fg)'}; font-weight:700;">${money(b.balance_due)}</span></div>
+      </div>
+    `;
+    let btns = `<button class="btn" onclick="closeModal('slotModal'); openReceipt('${b.booking_id}')">View Receipt</button>`;
+    if (b.booking_status === 'Reserved') {
+      btns += `<button class="btn btn-primary" onclick="checkInBooking('${b.booking_id}')">Check In</button>`;
+      btns += `<button class="btn btn-danger" onclick="cancelBooking('${b.booking_id}')">Cancel Booking</button>`;
+    } else if (b.booking_status === 'Checked-In' && b.balance_due > 0) {
+      btns += `<button class="btn btn-primary" onclick="closeModal('slotModal'); openSettle('${b.booking_id}')">Settle Balance</button>`;
+    }
+    document.getElementById('slotModalFoot').innerHTML = btns;
+    openModal('slotModal');
+  };
+
+  window.checkInBooking = id => {
+    const b = db.booking.find(x => x.booking_id === id);
+    if (!b) return;
+    b.booking_status = 'Checked-In';
+    saveDB(); closeModal('slotModal'); renderAll();
+    toast(`${id} checked in.`);
+  };
+
+  window.cancelBooking = id => {
+    const b = db.booking.find(x => x.booking_id === id);
+    if (!b) return;
+    b.booking_status = 'Cancelled';
+    // Restore any unreturned equipment stock
+    db.booking_equipment.filter(be => be.booking_id === id && be.is_returned === 0).forEach(be => {
+      const eq = findEquip(be.equip_id);
+      if (eq) eq.available_qty += be.qty_rented;
+      be.is_returned = 1;
+    });
+    saveDB(); closeModal('slotModal'); renderAll();
+    toast(`${id} cancelled and equipment restored.`);
+  };
+
+  // Booking form submit
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const errEl = document.getElementById('formErr');
+    errEl.style.display = 'none';
+    const showErr = m => { errEl.textContent = m; errEl.style.display = 'block'; };
+
+    const player_id = document.getElementById('fPlayer').value;
+    const court_id = document.getElementById('fCourt').value;
+    const booking_channel = document.getElementById('fChannel').value;
+    const booking_date = document.getElementById('fDate').value;
+    const start_time = document.getElementById('fStart').value;
+    const end_time = document.getElementById('fEnd').value;
+    const payment_mode = document.getElementById('fPayMethod').value;
+
+    const court = findCourt(court_id);
+    if (!court) return showErr('Please select a valid court.');
+    if (court.court_status === 'Maintenance') return showErr(`${court.court_name} is currently under Maintenance and cannot be booked.`);
+    const sH = timeToHour(start_time), eH = timeToHour(end_time);
+    if (eH <= sH) return showErr('End time must be after start time.');
+
+    // Overlap validation
+    const overlap = db.booking.find(b =>
+      b.court_id === court_id &&
+      b.booking_date === booking_date &&
+      b.booking_status !== 'Cancelled' &&
+      sH < timeToHour(b.end_time) && eH > timeToHour(b.start_time)
+    );
+    if (overlap) {
+      return showErr(`Time overlap! ${court.court_name} is already booked (${overlap.start_time}–${overlap.end_time}, ${overlap.booking_id}).`);
+    }
+
+    // Equipment validation (no duplicates, stock check)
+    const eqRows = getSelectedEquipmentRows();
+    const seen = new Set();
+    let eqFee = 0;
+    for (const r of eqRows) {
+      if (seen.has(r.equip_id)) return showErr('Duplicate equipment item selected. Please combine quantities into one row.');
+      seen.add(r.equip_id);
+      const eq = findEquip(r.equip_id);
+      if (!eq || r.qty > eq.available_qty) return showErr(`Insufficient stock for ${eq ? eq.equip_name : r.equip_id}. Available: ${eq ? eq.available_qty : 0}.`);
+      eqFee += eq.rental_rate * r.qty;
+    }
+
+    const courtCalc = calcCourtFee(court, start_time, end_time);
+    const total_fee = courtCalc.total + eqFee;
+    const deposit_paid = payMode === 'full' ? total_fee : Math.min(total_fee, Math.max(0, Number(document.getElementById('fDeposit').value) || 0));
+    const balance_due = Math.max(0, total_fee - deposit_paid);
+    const is_fully_paid = balance_due <= 0 ? 1 : 0;
+
+    const booking_id = nextId(db.booking, 'booking_id', 'BK', 3);
+    db.booking.push({
+      booking_id, player_id, court_id, booking_date,
+      start_time, end_time, total_hours: courtCalc.hours,
+      booking_channel, booking_status: 'Reserved',
+      total_fee, deposit_paid, balance_due, is_fully_paid
+    });
+
+    for (const r of eqRows) {
+      const beId = nextId(db.booking_equipment, 'booking_equip_id', 'BE', 3);
+      db.booking_equipment.push({
+        booking_equip_id: beId, booking_id, equip_id: r.equip_id,
+        qty_rented: r.qty, is_returned: 0
+      });
+      const eq = findEquip(r.equip_id);
+      if (eq) eq.available_qty -= r.qty;
+    }
+
+    if (deposit_paid > 0) {
+      const payId = nextId(db.payment, 'payment_id', 'PAY', 3);
+      db.payment.push({
+        payment_id: payId, booking_id, payment_mode,
+        payment_amount: deposit_paid, payment_datetime: nowDateTime()
+      });
+    }
+
+    saveDB();
+    document.getElementById('eqRowsContainer').innerHTML = '';
+    selectedSlot = null;
+    document.getElementById('gridDate').value = booking_date;
+    renderAll();
+    toast(`Booking ${booking_id} confirmed!`);
+    openReceipt(booking_id);
+  });
+
+  // Form event listeners
+  document.getElementById('btnAddEqRow').onclick = () => addEqRow();
+  ['fCourt','fStart','fEnd','fDeposit'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateFeePreview);
+    document.getElementById(id).addEventListener('input', updateFeePreview);
+  });
+  document.getElementById('payOptionSeg').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    payMode = btn.dataset.mode;
+    document.querySelectorAll('#payOptionSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('depositFieldWrap').style.display = payMode === 'deposit' ? 'block' : 'none';
+    updateFeePreview();
+  });
+  document.getElementById('gridDate').addEventListener('change', renderAvailGrid);
+  document.getElementById('gridShift').addEventListener('change', renderAvailGrid);
+  document.getElementById('btnQuickWalkIn').onclick = () => openPlayerModal();
+
+  /* ---------- Tab 2: Equipment Rental ---------- */
+  function renderEquipmentTab() {
+    const search = document.getElementById('ledgerSearch').value.trim().toLowerCase();
+    const filter = document.getElementById('ledgerFilter').value;
+
+    const beGroups = {};
+    for (const be of db.booking_equipment) {
+      if (!beGroups[be.booking_id]) beGroups[be.booking_id] = [];
+      beGroups[be.booking_id].push(be);
+    }
+
+    let activeCount = 0, activeItems = 0, overdueCount = 0, overdueItems = 0;
+    let pendingBal = 0, pendingBookings = 0;
+
+    const ledgerRows = [];
+    for (const b of db.booking) {
+      if (b.booking_status === 'Cancelled') continue;
+      const items = beGroups[b.booking_id] || [];
+      if (items.length === 0 && b.balance_due <= 0) continue;
+      const p = findPlayer(b.player_id);
+      const unreturned = items.filter(i => i.is_returned === 0);
+      const isOverdue = unreturned.length > 0 && isBookingOverdue(b);
+
+      if (unreturned.length > 0) {
+        activeCount++;
+        activeItems += unreturned.reduce((s,i) => s + i.qty_rented, 0);
+        if (isOverdue) {
+          overdueCount++;
+          overdueItems += unreturned.reduce((s,i) => s + i.qty_rented, 0);
+        }
+      }
+      if (b.balance_due > 0) {
+        pendingBal += Number(b.balance_due);
+        pendingBookings++;
+      }
+
+      if (filter === 'on_hire' && unreturned.length === 0) continue;
+      if (filter === 'overdue' && !isOverdue) continue;
+      if (filter === 'unpaid' && b.balance_due <= 0) continue;
+      if (filter === 'returned' && (items.length === 0 || unreturned.length > 0)) continue;
+
+      const hay = `${b.booking_id} ${p?p.full_name:''} ${p?p.phone_no:''}`.toLowerCase();
+      if (search && !hay.includes(search)) continue;
+
+      ledgerRows.push({ b, p, items, unreturned, isOverdue });
+    }
+
+    document.getElementById('eqKpiActive').textContent = activeCount;
+    document.getElementById('eqKpiActiveNote').textContent = `${activeItems} item(s) currently on hire`;
+    document.getElementById('eqKpiOverdue').textContent = overdueCount;
+    document.getElementById('eqKpiOverdueNote').textContent = `${overdueItems} item(s) past booking time`;
+    document.getElementById('eqKpiPending').textContent = money(pendingBal);
+    document.getElementById('eqKpiPendingNote').textContent = `${pendingBookings} booking(s) with balance due`;
+
+    const tbody = document.getElementById('ledgerBody');
+    if (ledgerRows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No matching rental records.</td></tr>`;
+    } else {
+      tbody.innerHTML = ledgerRows.map(({ b, p, items, unreturned, isOverdue }) => {
+        const itemText = items.length ? items.map(i => {
+          const eq = findEquip(i.equip_id);
+          return `${i.qty_rented}× ${esc(eq ? eq.equip_name : i.equip_id)}${i.is_returned ? ' <span class="pill pill-gray">Returned</span>' : ''}`;
+        }).join('<br>') : '<span style="color:var(--muted);">No gear</span>';
+
+        const retBadge = items.length === 0 ? '<span class="pill pill-gray">N/A</span>'
+          : isOverdue ? '<span class="pill pill-red">Overdue</span>'
+          : unreturned.length > 0 ? '<span class="pill pill-amber">On Hire</span>'
+          : '<span class="pill pill-green">Returned</span>';
+
+        return `<tr class="${isOverdue?'row-overdue':''}">
+          <td class="mono"><strong>${esc(b.booking_id)}</strong><br><span style="color:var(--muted);">${b.booking_date}</span></td>
+          <td><strong>${esc(p?p.full_name:b.player_id)}</strong><br><span style="font-size:12px; color:var(--muted);">${esc(p?p.phone_no:'-')}</span></td>
+          <td style="font-size:12px;">${itemText}</td>
+          <td>${retBadge}</td>
+          <td class="text-right"><strong>${money(b.balance_due)}</strong></td>
+          <td>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              ${unreturned.length > 0 ? `<button class="btn btn-sm" onclick="markReturned('${b.booking_id}')">Mark Returned</button>` : ''}
+              ${b.balance_due > 0 ? `<button class="btn btn-primary btn-sm" onclick="openSettle('${b.booking_id}')">Settle</button>` : ''}
+              <button class="btn btn-sm" onclick="openReceipt('${b.booking_id}')">Receipt</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Needs Attention
+    const att = [];
+    for (const r of ledgerRows) {
+      if (r.isOverdue) {
+        att.push(`<div class="alert-item red"><strong>Overdue: ${esc(r.b.booking_id)} • ${esc(r.p?r.p.full_name:'')}</strong><br>${r.unreturned.reduce((s,i)=>s+i.qty_rented,0)} item(s) unreturned &bull; Balance ${money(r.b.balance_due)} &bull; Call ${esc(r.p?r.p.phone_no:'-')}</div>`);
+      }
+    }
+    for (const eq of db.equipment) {
+      if (eq.available_qty <= 5) {
+        att.push(`<div class="alert-item amber"><strong>Low Stock: ${esc(eq.equip_name)}</strong><br>Only ${eq.available_qty} left in inventory (${esc(eq.equip_id)}).</div>`);
+      }
+    }
+    document.getElementById('needsAttentionList').innerHTML = att.length ? att.join('') : `<div style="font-size:12px; color:var(--muted);">No urgent alerts right now.</div>`;
+
+    // Stock at a Glance
+    document.getElementById('stockList').innerHTML = db.equipment.map(eq => {
+      const pct = Math.min(100, Math.round((eq.available_qty / 20) * 100));
+      const fillCls = eq.available_qty <= 3 ? 'danger' : eq.available_qty <= 5 ? 'warn' : '';
+      return `<div style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; align-items:center; gap:6px;">
+          <strong>${esc(eq.equip_name)} <span class="mono" style="color:var(--muted); font-weight:400;">(${eq.equip_id})</span></strong>
+          <span>${eq.available_qty} avail</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${fillCls}" style="width:${pct}%"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <span style="font-size:11px; color:var(--muted);">${money(eq.rental_rate)} / rental</span>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-sm" onclick="restockEquip('${eq.equip_id}',5)">+5 Restock</button>
+            ${eq.available_qty === 0 ? `<button class="btn btn-danger btn-sm" onclick="deleteEquip('${eq.equip_id}')">Delete</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  window.markReturned = bookingId => {
+    const items = db.booking_equipment.filter(be => be.booking_id === bookingId && be.is_returned === 0);
+    let totalQty = 0;
+    for (const be of items) {
+      be.is_returned = 1;
+      const eq = findEquip(be.equip_id);
+      if (eq) eq.available_qty += be.qty_rented;
+      totalQty += be.qty_rented;
+    }
+    saveDB(); renderAll();
+    toast(`Marked ${totalQty} item(s) returned for ${bookingId}. Stock restored.`);
+  };
+
+  window.restockEquip = (id, amt) => {
+    const eq = findEquip(id);
+    if (!eq) return;
+    eq.available_qty += amt;
+    saveDB(); renderAll();
+    toast(`Added +${amt} stock to ${eq.equip_name}.`);
+  };
+
+  window.deleteEquip = id => {
+    const eq = findEquip(id);
+    if (!eq || eq.available_qty > 0) return;
+    db.equipment = db.equipment.filter(e => e.equip_id !== id);
+    saveDB(); renderAll();
+    toast(`Deleted ${id} from equipment inventory.`);
+  };
+
+  window.openSettle = bookingId => {
+    const b = db.booking.find(x => x.booking_id === bookingId);
+    if (!b) return;
+    const p = findPlayer(b.player_id);
+    document.getElementById('settleBkId').value = bookingId;
+    document.getElementById('settleSummary').innerHTML =
+      `<strong>${esc(b.booking_id)}</strong> &bull; ${esc(p?p.full_name:b.player_id)}<br>Total Fee: ${money(b.total_fee)} &bull; Paid: ${money(b.deposit_paid)} &bull; <strong>Balance Due: ${money(b.balance_due)}</strong>`;
+    document.getElementById('settleAmount').value = Number(b.balance_due).toFixed(2);
+    openModal('settleModal');
+  };
+
+  document.getElementById('settleForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = document.getElementById('settleBkId').value;
+    const amt = Number(document.getElementById('settleAmount').value) || 0;
+    const mode = document.getElementById('settleMode').value;
+    const b = db.booking.find(x => x.booking_id === id);
+    if (!b || amt <= 0) return;
+
+    const payId = nextId(db.payment, 'payment_id', 'PAY', 3);
+    db.payment.push({
+      payment_id: payId, booking_id: id, payment_mode: mode,
+      payment_amount: amt, payment_datetime: nowDateTime()
+    });
+    b.deposit_paid = Number((b.deposit_paid + amt).toFixed(2));
+    b.balance_due = Math.max(0, Number((b.total_fee - b.deposit_paid).toFixed(2)));
+    if (b.balance_due === 0) {
+      b.is_fully_paid = 1;
+      b.booking_status = 'Completed';
+    }
+    saveDB(); closeModal('settleModal'); renderAll();
+    toast(`Payment ${payId} (${money(amt)}) recorded for ${id}.`);
+  });
+
+  document.getElementById('ledgerSearch').addEventListener('input', renderEquipmentTab);
+  document.getElementById('ledgerFilter').addEventListener('change', renderEquipmentTab);
+
+  document.getElementById('btnExportLedgerCsv').onclick = () => {
+    const lines = ['booking_id,player,phone,date,balance_due,booking_status'];
+    for (const b of db.booking) {
+      const p = findPlayer(b.player_id);
+      lines.push(`${b.booking_id},"${p?p.full_name:''}","${p?p.phone_no:''}",${b.booking_date},${b.balance_due.toFixed(2)},${b.booking_status}`);
+    }
+    downloadFile('acepro_rental_ledger.csv', lines.join('\n'), 'text/csv');
+  };
+
+  document.getElementById('btnOpenAddRental').onclick = () => {
+    const activeBks = db.booking.filter(b => b.booking_status !== 'Cancelled' && b.booking_status !== 'Completed');
+    document.getElementById('arBooking').innerHTML = activeBks.map(b => {
+      const p = findPlayer(b.player_id);
+      return `<option value="${b.booking_id}">${b.booking_id} — ${esc(p?p.full_name:b.player_id)} (${b.booking_date})</option>`;
+    }).join('');
+    document.getElementById('arEquip').innerHTML = db.equipment.map(e =>
+      `<option value="${e.equip_id}">${esc(e.equip_name)} (${money(e.rental_rate)} | ${e.available_qty} left)</option>`
+    ).join('');
+    document.getElementById('arErr').style.display = 'none';
+    openModal('addRentalModal');
+  };
+
+  document.getElementById('addRentalForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const booking_id = document.getElementById('arBooking').value;
+    const equip_id = document.getElementById('arEquip').value;
+    const qty = parseInt(document.getElementById('arQty').value, 10) || 0;
+    const errEl = document.getElementById('arErr');
+    const eq = findEquip(equip_id);
+    const b = db.booking.find(x => x.booking_id === booking_id);
+    if (!eq || !b || qty <= 0) return;
+    if (qty > eq.available_qty) {
+      errEl.textContent = `Insufficient stock. Only ${eq.available_qty} available.`;
+      errEl.style.display = 'block';
+      return;
+    }
+    db.booking_equipment.push({
+      booking_equip_id: nextId(db.booking_equipment, 'booking_equip_id', 'BE', 3),
+      booking_id, equip_id, qty_rented: qty, is_returned: 0
+    });
+    eq.available_qty -= qty;
+    const addFee = eq.rental_rate * qty;
+    b.total_fee = Number((b.total_fee + addFee).toFixed(2));
+    b.balance_due = Number((b.balance_due + addFee).toFixed(2));
+    b.is_fully_paid = b.balance_due <= 0 ? 1 : 0;
+    saveDB(); closeModal('addRentalModal'); renderAll();
+    toast(`Issued ${qty}× ${eq.equip_name} to ${booking_id}.`);
+  });
+
+  document.getElementById('btnAddEquipMaster').onclick = () => openModal('addEquipModal');
+  document.getElementById('addEquipForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const equip_id = nextId(db.equipment, 'equip_id', 'EQ', 2);
+    db.equipment.push({
+      equip_id,
+      equip_name: document.getElementById('aeName').value.trim(),
+      rental_rate: Number(document.getElementById('aeRate').value),
+      available_qty: parseInt(document.getElementById('aeQty').value, 10) || 0
+    });
+    saveDB(); closeModal('addEquipModal'); document.getElementById('addEquipForm').reset(); renderAll();
+    toast(`Added ${equip_id} to equipment inventory.`);
+  });
+
+  /* ---------- Tab 3: Players ---------- */
+  function renderPlayersTab() {
+    const q = document.getElementById('playerSearch').value.trim().toLowerCase();
+    const rows = db.player.filter(p =>
+      `${p.player_id} ${p.full_name} ${p.ic_matric_no} ${p.phone_no}`.toLowerCase().includes(q)
+    );
+    document.getElementById('playersBody').innerHTML = rows.map(p => {
+      const cnt = db.booking.filter(b => b.player_id === p.player_id).length;
+      return `<tr>
+        <td class="mono"><strong>${esc(p.player_id)}</strong></td>
+        <td><strong>${esc(p.full_name)}</strong></td>
+        <td class="mono">${esc(p.ic_matric_no)}</td>
+        <td>${esc(p.phone_no)}</td>
+        <td>${esc(p.email || '-')}</td>
+        <td><span class="pill pill-gray">${esc(p.membership_type)}</span></td>
+        <td class="text-right">${cnt}</td>
+        <td><button class="btn btn-sm" onclick="openPlayerModal('${p.player_id}')">Edit</button></td>
+      </tr>`;
+    }).join('') || `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:20px;">No players found.</td></tr>`;
+  }
+  document.getElementById('playerSearch').addEventListener('input', renderPlayersTab);
+  document.getElementById('btnNewPlayer').onclick = () => openPlayerModal();
+
+  window.openPlayerModal = (editId = '') => {
+    document.getElementById('playerErr').style.display = 'none';
+    document.getElementById('pEditId').value = editId;
+    if (editId) {
+      const p = findPlayer(editId);
+      document.getElementById('playerModalTitle').textContent = `Edit Player (${editId})`;
+      document.getElementById('pName').value = p.full_name;
+      document.getElementById('pIc').value = p.ic_matric_no;
+      document.getElementById('pPhone').value = p.phone_no;
+      document.getElementById('pEmail').value = p.email || '';
+      document.getElementById('pType').value = p.membership_type;
+    } else {
+      document.getElementById('playerModalTitle').textContent = 'Register New Player';
+      document.getElementById('playerForm').reset();
+    }
+    openModal('playerModal');
+  };
+
+  document.getElementById('playerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const editId = document.getElementById('pEditId').value;
+    const full_name = document.getElementById('pName').value.trim();
+    const ic_matric_no = document.getElementById('pIc').value.trim();
+    const phone_no = document.getElementById('pPhone').value.trim();
+    const email = document.getElementById('pEmail').value.trim();
+    const membership_type = document.getElementById('pType').value;
+
+    const dup = db.player.find(p => p.ic_matric_no.toLowerCase() === ic_matric_no.toLowerCase() && p.player_id !== editId);
+    if (dup) {
+      const err = document.getElementById('playerErr');
+      err.textContent = `IC / Matric No "${ic_matric_no}" is already registered to ${dup.full_name}.`;
+      err.style.display = 'block';
+      return;
+    }
+
+    if (editId) {
+      const p = findPlayer(editId);
+      Object.assign(p, { full_name, ic_matric_no, phone_no, email, membership_type });
+      toast(`Updated player ${editId}.`);
+    } else {
+      const player_id = nextId(db.player, 'player_id', 'P', 3);
+      db.player.push({ player_id, full_name, ic_matric_no, phone_no, email, membership_type });
+      toast(`Registered new player ${player_id}.`);
+    }
+    saveDB(); closeModal('playerModal'); renderAll();
+  });
+
+  /* ---------- Tab 4: Manager Dashboard ---------- */
+  function renderManagerTab() {
+    const tStr = todayStr();
+    const todayPays = db.payment.filter(p => p.payment_datetime.startsWith(tStr));
+    const revToday = todayPays.reduce((s,p) => s + Number(p.payment_amount), 0);
+    const bksToday = db.booking.filter(b => b.booking_date === tStr && b.booking_status !== 'Cancelled');
+    const walkInCnt = bksToday.filter(b => b.booking_channel === 'Walk-in').length;
+    const onlineCnt = bksToday.filter(b => b.booking_channel === 'Online').length;
+
+    const totalHoursToday = bksToday.reduce((s,b) => s + Number(b.total_hours), 0);
+    const utilPct = Math.round((totalHoursToday / (db.court.length * 16)) * 100);
+    const liveCourts = db.court.filter(c => c.court_status === 'Available').length;
+
+    // 7-day stacked revenue
+    const days = [];
+    let eq7Total = 0;
+    for (let i = 6; i >= 0; i--) {
+      const d = fmtDate(addDays(new Date(), -i));
+      const dayBks = db.booking.filter(b => b.booking_date === d && b.booking_status !== 'Cancelled');
+      let eqFee = 0, courtFee = 0;
+      for (const b of dayBks) {
+        const beList = db.booking_equipment.filter(be => be.booking_id === b.booking_id);
+        const thisEq = beList.reduce((s,be) => {
+          const eq = findEquip(be.equip_id);
+          return s + (eq ? eq.rental_rate * be.qty_rented : 0);
+        }, 0);
+        eqFee += thisEq;
+        courtFee += Math.max(0, b.total_fee - thisEq);
+      }
+      eq7Total += eqFee;
+      days.push({ label: d.slice(5), courtFee, eqFee, total: courtFee + eqFee });
+    }
+
+    document.getElementById('mgrRevToday').textContent = money(revToday);
+    document.getElementById('mgrRevTodayNote').textContent = `${todayPays.length} payment transaction(s)`;
+    document.getElementById('mgrBookingsToday').textContent = `${bksToday.length} slot${bksToday.length===1?'':'s'}`;
+    document.getElementById('mgrBookingsSplit').textContent = `${walkInCnt} walk-in • ${onlineCnt} online`;
+    document.getElementById('mgrUtilRate').textContent = `${utilPct}%`;
+    document.getElementById('mgrCourtsLive').textContent = `${liveCourts} of ${db.court.length} courts live`;
+    document.getElementById('mgrEqRev').textContent = money(eq7Total);
+
+    // Pure SVG 7-day stacked bar chart
+    const maxVal = Math.max(100, ...days.map(d => d.total));
+    const W = 600, H = 200, padL = 44, padB = 28, padT = 14, padR = 12;
+    const chartW = W - padL - padR, chartH = H - padT - padB;
+    const barW = Math.floor(chartW / days.length * 0.56);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">`;
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + chartH - (chartH * g / 4);
+      const val = Math.round(maxVal * g / 4);
+      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e4ebe7" stroke-width="1"/>`;
+      svg += `<text x="${padL-6}" y="${y+4}" font-size="10" fill="#5f6d66" text-anchor="end">${val}</text>`;
+    }
+    days.forEach((d, idx) => {
+      const cx = padL + (chartW / days.length) * (idx + 0.5);
+      const ch = (d.courtFee / maxVal) * chartH;
+      const eh = (d.eqFee / maxVal) * chartH;
+      const cy = padT + chartH - ch;
+      const ey = cy - eh;
+      svg += `<rect x="${cx - barW/2}" y="${cy}" width="${barW}" height="${ch}" rx="2" fill="#1b6b4a"><title>${d.label} Court: ${money(d.courtFee)}</title></rect>`;
+      svg += `<rect x="${cx - barW/2}" y="${ey}" width="${barW}" height="${eh}" rx="2" fill="#7fb89e"><title>${d.label} Equip: ${money(d.eqFee)}</title></rect>`;
+      svg += `<text x="${cx}" y="${H-8}" font-size="10" fill="#5f6d66" text-anchor="middle">${d.label}</text>`;
+    });
+    svg += `</svg>`;
+    document.getElementById('revenueChartWrap').innerHTML = svg;
+
+    // Utilization Bars
+    document.getElementById('mgrUtilBars').innerHTML = db.court.map(c => {
+      const hrs = bksToday.filter(b => b.court_id === c.court_id).reduce((s,b) => s + Number(b.total_hours), 0);
+      const pct = Math.min(100, Math.round((hrs / 16) * 100));
+      return `<div style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px;">
+          <strong>${esc(c.court_name)}</strong>
+          <span>${c.court_status==='Maintenance' ? '<span style="color:var(--st-red-fg);">Maintenance</span>' : `${pct}% • ${hrs}/16h`}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${c.court_status==='Maintenance'?'danger':''}" style="width:${c.court_status==='Maintenance'?100:pct}%"></div></div>
+      </div>`;
+    }).join('');
+
+    // Tariff Table
+    document.getElementById('tariffBody').innerHTML = db.court.map(c => `
+      <tr>
+        <td class="mono"><strong>${esc(c.court_id)}</strong></td>
+        <td>${esc(c.court_name)}</td>
+        <td>${esc(c.surface_type)}</td>
+        <td><input type="number" class="input tariff-peak" data-id="${c.court_id}" step="0.5" value="${Number(c.peak_rate).toFixed(2)}" style="width:100px;" /></td>
+        <td><input type="number" class="input tariff-off" data-id="${c.court_id}" step="0.5" value="${Number(c.off_peak_rate).toFixed(2)}" style="width:100px;" /></td>
+        <td>${statusPill(c.court_status)}</td>
+        <td><button class="btn btn-sm ${c.court_status==='Available'?'btn-danger':'btn-primary'}" onclick="toggleCourtMaint('${c.court_id}')">${c.court_status==='Available'?'Set Maintenance':'Set Available'}</button></td>
+      </tr>
+    `).join('');
+
+    // All Bookings Log
+    const sorted = [...db.booking].sort((a,b) => b.booking_date.localeCompare(a.booking_date) || b.booking_id.localeCompare(a.booking_id));
+    document.getElementById('allBookingsBody').innerHTML = sorted.map(b => {
+      const p = findPlayer(b.player_id);
+      return `<tr>
+        <td class="mono"><strong>${esc(b.booking_id)}</strong></td>
+        <td style="white-space:nowrap;">${b.booking_date}<br><span style="font-size:11px; color:var(--muted);">${b.start_time}–${b.end_time}</span></td>
+        <td class="mono">${esc(b.court_id)}</td>
+        <td>${esc(p?p.full_name:b.player_id)}</td>
+        <td>${esc(b.booking_channel)}</td>
+        <td>${statusPill(b.booking_status)}</td>
+        <td class="text-right">${money(b.total_fee)}</td>
+        <td class="text-right">${money(b.balance_due)}</td>
+        <td>
+          <div style="display:flex; gap:4px;">
+            ${b.booking_status==='Reserved'?`<button class="btn btn-sm" onclick="checkInBooking('${b.booking_id}')">Check In</button>`:''}
+            <button class="btn btn-sm" onclick="openReceipt('${b.booking_id}')">Receipt</button>
+            ${b.booking_status==='Cancelled'?`<button class="btn btn-danger btn-sm" onclick="deleteBooking('${b.booking_id}')">Delete</button>`:''}
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('btnMgrNewBooking').onclick = () => switchTab('booking');
+  document.getElementById('btnSaveTariffs').onclick = () => {
+    document.querySelectorAll('.tariff-peak').forEach(inp => {
+      const c = findCourt(inp.dataset.id);
+      if (c) c.peak_rate = Math.max(1, Number(inp.value) || c.peak_rate);
+    });
+    document.querySelectorAll('.tariff-off').forEach(inp => {
+      const c = findCourt(inp.dataset.id);
+      if (c) c.off_peak_rate = Math.max(1, Number(inp.value) || c.off_peak_rate);
+    });
+    saveDB(); renderAll();
+    toast('Court tariff rates saved.');
+  };
+
+  window.toggleCourtMaint = id => {
+    const c = findCourt(id);
+    if (!c) return;
+    c.court_status = c.court_status === 'Available' ? 'Maintenance' : 'Available';
+    saveDB(); renderAll();
+    toast(`${c.court_name} set to ${c.court_status}.`);
+  };
+
+  window.deleteBooking = id => {
+    db.booking = db.booking.filter(b => b.booking_id !== id);
+    db.booking_equipment = db.booking_equipment.filter(be => be.booking_id !== id);
+    db.payment = db.payment.filter(p => p.booking_id !== id);
+    saveDB(); renderAll();
+    toast(`Deleted cancelled booking ${id}.`);
+  };
+
+  /* ---------- Tab 5: Database & SQL ---------- */
+  const TABLE_META = {
+    player: 'PK: player_id | UNIQUE: ic_matric_no',
+    court: 'PK: court_id',
+    equipment: 'PK: equip_id',
+    booking: 'PK: booking_id | FK: player_id → player, court_id → court',
+    booking_equipment: 'PK: booking_equip_id | FK: booking_id → booking, equip_id → equipment',
+    payment: 'PK: payment_id | FK: booking_id → booking'
+  };
+
+  function renderDbTab() {
+    const kb = (new Blob([localStorage.getItem(DB_KEY) || '']).size / 1024).toFixed(1);
+    document.getElementById('dbSizeBadge').textContent = `${kb} KB in localStorage`;
+
+    document.getElementById('dbTableTabs').innerHTML = Object.keys(TABLE_META).map(t =>
+      `<button class="sub-tab ${t===activeDbTable?'active':''}" onclick="selectDbTable('${t}')">${t} (${db[t].length})</button>`
+    ).join('');
+    document.getElementById('tableMeta').textContent = TABLE_META[activeDbTable];
+    renderDataTable(document.getElementById('dbTableViewer'), db[activeDbTable]);
+    renderSqlQuery(activeSqlQuery);
+  }
+
+  window.selectDbTable = t => { activeDbTable = t; renderDbTab(); };
+
+  function renderDataTable(container, rows) {
+    if (!rows || rows.length === 0) {
+      container.innerHTML = `<div style="padding:16px; color:var(--muted); font-size:13px;">No rows returned.</div>`;
+      return;
+    }
+    const cols = Object.keys(rows[0]);
+    container.innerHTML = `<table class="data-table"><thead><tr>${cols.map(c => `<th class="mono">${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+      rows.map(r => `<tr>${cols.map(c => `<td class="mono">${esc(r[c])}</td>`).join('')}</tr>`).join('') +
+      `</tbody></table>`;
+  }
+
+  function renderSqlQuery(qKey) {
+    activeSqlQuery = qKey;
+    document.querySelectorAll('#sqlQueryTabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.q === qKey));
+    const tStr = todayStr();
+    let sql = '', res = [];
+    if (qKey === 'q1') {
+      sql = `SELECT court_id, court_name, surface_type, peak_rate, off_peak_rate\nFROM COURT\nWHERE court_status = 'Available' AND court_id NOT IN (\n  SELECT court_id FROM BOOKING\n  WHERE booking_date = '${tStr}' AND booking_status IN ('Reserved','Checked-In')\n    AND ('18:00' < end_time AND '20:00' > start_time)\n);`;
+      const blocked = new Set(db.booking.filter(b => b.booking_date === tStr && ['Reserved','Checked-In'].includes(b.booking_status) && '18:00' < b.end_time && '20:00' > b.start_time).map(b => b.court_id));
+      res = db.court.filter(c => c.court_status === 'Available' && !blocked.has(c.court_id)).map(({court_id, court_name, surface_type, peak_rate, off_peak_rate}) => ({court_id, court_name, surface_type, peak_rate: peak_rate.toFixed(2), off_peak_rate: off_peak_rate.toFixed(2)}));
+    } else if (qKey === 'q2') {
+      sql = `SELECT B.booking_id, P.full_name, P.phone_no, E.equip_name, BE.qty_rented, B.balance_due\nFROM BOOKING B\nJOIN PLAYER P ON B.player_id = P.player_id\nJOIN BOOKING_EQUIPMENT BE ON B.booking_id = BE.booking_id\nJOIN EQUIPMENT E ON BE.equip_id = E.equip_id\nWHERE BE.is_returned = 0 OR B.is_fully_paid = 0;`;
+      for (const be of db.booking_equipment) {
+        const b = db.booking.find(x => x.booking_id === be.booking_id);
+        if (!b || b.booking_status === 'Cancelled') continue;
+        if (be.is_returned === 0 || b.is_fully_paid === 0) {
+          const p = findPlayer(b.player_id);
+          const e = findEquip(be.equip_id);
+          res.push({ booking_id: b.booking_id, full_name: p?p.full_name:'', phone_no: p?p.phone_no:'', equip_name: e?e.equip_name:'', qty_rented: be.qty_rented, balance_due: b.balance_due.toFixed(2) });
+        }
+      }
+    } else {
+      sql = `SELECT payment_mode, SUM(payment_amount) AS total_revenue\nFROM PAYMENT\nWHERE DATE(payment_datetime) = '${tStr}'\nGROUP BY payment_mode;`;
+      const grp = {};
+      db.payment.filter(p => p.payment_datetime.startsWith(tStr)).forEach(p => {
+        grp[p.payment_mode] = (grp[p.payment_mode] || 0) + Number(p.payment_amount);
+      });
+      res = Object.entries(grp).map(([payment_mode, sum]) => ({ payment_mode, total_revenue: sum.toFixed(2) }));
+    }
+    document.getElementById('sqlCodeBox').textContent = sql;
+    renderDataTable(document.getElementById('sqlResultBox'), res);
+  }
+  document.getElementById('sqlQueryTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.sub-tab');
+    if (btn) renderSqlQuery(btn.dataset.q);
+  });
+
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  document.getElementById('btnExportJson').onclick = () => {
+    downloadFile('acepro_scms_db.json', JSON.stringify(db, null, 2), 'application/json');
+  };
+  document.getElementById('importJsonInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed.player || !parsed.booking || !parsed.court) throw new Error('Invalid schema');
+        db = parsed;
+        saveDB(); renderAll();
+        toast('Database imported successfully.');
+      } catch (err) {
+        toast('Invalid JSON database file.', true);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  document.getElementById('btnExportSql').onclick = () => {
+    const sqlVal = v => typeof v === 'number' ? v : `'${String(v ?? '').replace(/'/g,"''")}'`;
+    const lines = [`-- Acepro Excell Centre SCMS SQL Dump (${nowDateTime()})`];
+    for (const table of Object.keys(TABLE_META)) {
+      lines.push(`\n-- Table: ${table}`);
+      for (const row of db[table]) {
+        const cols = Object.keys(row);
+        lines.push(`INSERT INTO ${table} (${cols.join(', ')}) VALUES (${cols.map(c => sqlVal(row[c])).join(', ')});`);
+      }
+    }
+    downloadFile('acepro_scms_dump.sql', lines.join('\n'), 'text/sql');
+  };
+
+  document.getElementById('btnResetDb').onclick = () => {
+    db = buildSeedDB();
+    saveDB(); renderAll();
+    toast('Demo database reset to initial seeded state.');
+  };
+
+  /* ---------- Receipt Modal ---------- */
+  function makeQrSvg(seed) {
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const size = 11, cell = 6;
+    let svg = `<svg width="${size*cell}" height="${size*cell}" viewBox="0 0 ${size*cell} ${size*cell}" xmlns="http://www.w3.org/2000/svg" style="border:1px solid var(--border); background:#fff; border-radius:4px;">`;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const finder = (r < 3 && c < 3) || (r < 3 && c >= size-3) || (r >= size-3 && c < 3);
+        const bit = ((h >>> ((r * size + c) % 31)) ^ (r * 7 + c * 13)) & 1;
+        if (finder || bit) {
+          svg += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="#1c2420"/>`;
+        }
+      }
+    }
+    return svg + `</svg>`;
+  }
+
+  window.openReceipt = bookingId => {
+    const b = db.booking.find(x => x.booking_id === bookingId);
+    if (!b) return;
+    const p = findPlayer(b.player_id);
+    const c = findCourt(b.court_id);
+    const pays = db.payment.filter(x => x.booking_id === bookingId);
+    const lastPay = pays[pays.length - 1];
+    const courtCalc = c ? calcCourtFee(c, b.start_time, b.end_time) : { total: b.total_fee, peakH: 0, offH: b.total_hours };
+    const beList = db.booking_equipment.filter(be => be.booking_id === bookingId);
+
+    const eqRowsHtml = beList.map(be => {
+      const eq = findEquip(be.equip_id);
+      const sub = eq ? eq.rental_rate * be.qty_rented : 0;
+      return `<tr><td>${esc(eq?eq.equip_name:be.equip_id)} &times; ${be.qty_rented}</td><td class="text-right">${money(sub)}</td></tr>`;
+    }).join('');
+
+    const badge = b.is_fully_paid ? '<span class="pill pill-green">FULLY PAID</span>' : '<span class="pill pill-amber">BALANCE DUE</span>';
+
+    document.getElementById('receiptContent').innerHTML = `
+      <div class="receipt-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:12px;">
+          <div>
+            <div style="font-size:17px; font-weight:700; color:var(--primary);">ACEPRO EXCELL CENTRE</div>
+            <div style="font-size:12px; color:var(--muted);">Badminton Sport Arena &bull; Kampung Gong Datuk, Kuala Terengganu</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10px; color:var(--muted); font-weight:700;">RECEIPT / BOOKING NO</div>
+            <div class="mono" style="font-size:16px; font-weight:700;">${esc(b.booking_id)}</div>
+            <div style="margin-top:4px;">${badge}</div>
+          </div>
+        </div>
+
+        <div class="receipt-grid">
+          <div class="receipt-box"><div class="lbl">Player Name</div><div class="val">${esc(p?p.full_name:b.player_id)}</div></div>
+          <div class="receipt-box"><div class="lbl">Booking Channel</div><div class="val">${esc(b.booking_channel)} &bull; ${esc(b.booking_id)}</div></div>
+          <div class="receipt-box"><div class="lbl">Court &amp; Session</div><div class="val">${esc(c?c.court_name:b.court_id)} &bull; ${b.booking_date} (${b.start_time}–${b.end_time})</div></div>
+          <div class="receipt-box"><div class="lbl">Payment Method</div><div class="val">${esc(lastPay ? lastPay.payment_mode : 'Pending')}</div></div>
+        </div>
+
+        <table class="data-table" style="margin:12px 0; border:1px solid var(--border);">
+          <thead><tr><th>Itemized Charges</th><th class="text-right">Amount</th></tr></thead>
+          <tbody>
+            ${courtCalc.offH > 0 ? `<tr><td>Court Rental (Off-Peak) &bull; ${courtCalc.offH} hr &times; ${money(c.off_peak_rate)}</td><td class="text-right">${money(courtCalc.offH * c.off_peak_rate)}</td></tr>` : ''}
+            ${courtCalc.peakH > 0 ? `<tr><td>Court Rental (Peak) &bull; ${courtCalc.peakH} hr &times; ${money(c.peak_rate)}</td><td class="text-right">${money(courtCalc.peakH * c.peak_rate)}</td></tr>` : ''}
+            ${eqRowsHtml}
+          </tbody>
+        </table>
+
+        <div class="fee-box" style="margin:0;">
+          <div class="fee-line"><span>Subtotal</span><strong>${money(b.total_fee)}</strong></div>
+          <div class="fee-line"><span>Total Paid / Deposit</span><strong>${money(b.deposit_paid)}</strong></div>
+          <div class="fee-total"><span>Remaining Balance Due</span><span style="color:${b.balance_due>0?'var(--st-red-fg)':'var(--st-green-fg)'};">${money(b.balance_due)}</span></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            ${makeQrSvg(b.booking_id + b.booking_date)}
+            <div>
+              <div class="mono" style="font-weight:700;">${esc(b.booking_id)}</div>
+              <div style="font-size:11px; color:var(--muted);">Digital Entry Pass (Demo)<br>Show at front desk before court session.</div>
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--muted); text-align:right;">
+            Cash, QR Pay, Online Transfer &amp; Card accepted.<br>
+            Thank you for playing at Acepro Excell Centre!
+          </div>
+        </div>
+      </div>
+    `;
+    openModal('receiptModal');
+  };
+
+  /* ---------- Render All & Init ---------- */
+  function renderAll() {
+    renderBookingFormSelects();
+    renderAvailGrid();
+    renderEquipmentTab();
+    renderPlayersTab();
+    renderManagerTab();
+    renderDbTab();
+  }
+
+  db = loadDB();
+  initTimeOptions();
+  document.getElementById('gridDate').value = todayStr();
+  document.getElementById('fDate').value = todayStr();
+  updateClock();
+  setInterval(updateClock, 30000);
+  renderAll();
+})();
+</script>
+</body>
+</html>
